@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .from-card{
+            width:min(100%,620px);
+            padding:32px;
+            background:#ffffff;
+            border-radius:12px;
+            box-shadow:0 10px 30px rgba(0,0,0,.08);
+        }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            padding: 24px;
+            color: #1f2937;
+            background: #ffffff;
+            font-family: Arial, sans-serif;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            font-weight: 800;
+        }
+        input,select,textarea {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #d1d5db;
+            border-radius: 7px;
+            background: #ffffff;
+        }
+        h1{
+            font-size: 26px;
+
+        }
+
+    </style>
+</head>
+<body>
+    <main class="from-card">
+        <h1>Form Input</h1>
+        <p class="description">Silahkan isi form input dibawah ini.</p>
+     <form id="inputForm">
+            <div class="form-group">
+                <label for="nama">Nama <span class="required">*</span></label>
+                <input
+                    type="text"
+                    id="nama"
+                    name="nama"
+                    placeholder="Masukkan nama"
+                    autocomplete="name"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="kategori">Kategori <span class="required">*</span></label>
+                <select id="kategori" name="kategori" required>
+                    <option value="" selected disabled>Pilih kategori</option>
+                    <option value="Annual">Annual</option>
+                    <option value="Monthly">Monthly</option>
+                    <option value="Lainnya">Lainnya</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="keterangan">Keterangan <span class="required">*</span></label>
+                <textarea
+                    id="keterangan"
+                    name="keterangan"
+                    placeholder="Tulis keterangan"
+                    required
+                ></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="tanggal">Tanggal <span class="required">*</span></label>
+                <input type="date" id="tanggal" name="tanggal" required>
+            </div>
+
+            <div class="form-group">
+                <label for="gambar">Gambar <span class="required">*</span></label>
+                <input type="file" id="gambar" name="gambar" accept="image/jpeg, image/png">
+            </div>
+
+            <button type="submit">Kirim Data</button>
+        </form>
+
+        <section id="result" class="result" aria-live="polite">
+            <h1>Hasil Input</h1>
+            <p><strong>Nama</strong><span id="resultNama"></span></p>
+            <p><strong>Kategori</strong><span id="resultKategori"></span></p>
+            <p><strong>Keterangan</strong><span id="resultKeterangan"></span></p>
+            <p><strong>Tanggal</strong><span id="resultTanggal"></span></p>
+        </section>
+    </main>
+
+ <script>
+    const form = document.getElementById('inputForm');
+    const result = document.getElementById('result');
+
+    form.addEventListener('submit', function(event) {
+        event.preventDefault();
+
+       const data = new FormData(form);
+       const dateValue = data.get('tanggal');
+       const formattedDate = dateValue
+       ? new Intl.DateTimeFormat('id-ID', {
+            day: '2-digit',
+            month: 'long',
+            year: 'numeric'
+        }).format(new Date(dateValue + 'T00:00:00'))
+        : "";
+        
+        document.getElementById('resultNama').textContent = data.get('nama');
+        document.getElementById('resultKategori').textContent = data.get('kategori');
+        document.getElementById('resultKeterangan').textContent = data.get('keterangan');
+        document.getElementById('resultTanggal').textContent = formattedDate;
+
+        result.style.display = 'block';
+        result.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+ </script>
+</body>
+</html>
